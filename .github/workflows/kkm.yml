@@ -57,6 +57,7 @@ jobs:
       - name: Verify FTPS and publish tracked theme files
         env:
           FTPS_HOST: ${{ vars.FTPS_HOST }}
+          FTPS_CA_PEM: ${{ vars.FTPS_CA_PEM }}
           FTPS_THEME_DIR: ${{ vars.FTPS_THEME_DIR }}
           FTPS_USERNAME: ${{ secrets.FTPS_USERNAME }}
           LFTP_PASSWORD: ${{ secrets.FTPS_PASSWORD }}
@@ -78,6 +79,14 @@ jobs:
               exit 1
               ;;
           esac
+
+          trust_command=""
+          if [[ -n "$FTPS_CA_PEM" ]]; then
+            certificate="$RUNNER_TEMP/kkm-ftps-ca.pem"
+            printf '%s\n' "$FTPS_CA_PEM" > "$certificate"
+            openssl x509 -in "$certificate" -noout
+            trust_command="set ssl:ca-file \"$certificate\""
+          fi
 
           upload_commands=""
           if [[ "$PUBLISH_THEME" == "true" ]]; then
@@ -102,6 +111,8 @@ jobs:
             set ftp:ssl-protect-data yes
             set ftp:ssl-protect-list yes
             set ssl:verify-certificate yes
+            set ssl:check-hostname yes
+            $trust_command
             set xfer:use-temp-file yes
             set xfer:temp-file-name .deploy-*
             open --env-password -u \"$FTPS_USERNAME\" \"ftp://$FTPS_HOST:21\"
