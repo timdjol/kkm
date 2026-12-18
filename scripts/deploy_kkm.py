@@ -129,6 +129,7 @@ def apply_theme(staged, theme_dir, backup, revision, last_deployed):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--apply", action="store_true", help="Write to the live theme directory")
+    parser.add_argument("--skip-revision", help="Leave the initial main commit in place")
     args = parser.parse_args()
 
     home = Path.home()
@@ -145,6 +146,9 @@ def main():
         revision = approved_commit()
         if not revision:
             print("Waiting for a successful CI run on the current main commit")
+            return
+        if revision == args.skip_revision:
+            print("Initial revision skipped: " + revision)
             return
         if args.apply and last_deployed.is_file() and last_deployed.read_text().strip() == revision:
             return
