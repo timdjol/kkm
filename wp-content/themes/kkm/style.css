@@ -1,0 +1,152 @@
+/*
+Theme Name: KKM
+Author: Tim Djol
+Description: Тема для сайта kkm.kg
+Version: 1.0
+*/
+.catalog .prod-item{
+    padding-left: 0;
+}
+.catalog .prod-item img {
+    max-width: 60px;
+    position: relative;
+    display: inline-block;
+    min-height: 70px;
+}
+.catalog .prod-item .text-wrap{
+    display: inline-block;
+}
+
+body {
+    overflow-x: clip;
+}
+
+html {
+    scroll-padding-top: calc(var(--site-header-height, 105px) + var(--wp-admin--admin-bar--height, 0px) + 8px);
+}
+
+.site-header {
+    position: sticky;
+    top: var(--wp-admin--admin-bar--height, 0px);
+    z-index: 10;
+    background: #fff;
+    border-bottom: 2px solid #005590;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .08);
+}
+
+.site-header header {
+    padding: 5px 0;
+}
+
+.section-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 24px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.section-nav a {
+    display: block;
+    padding: 8px 0;
+    color: #333;
+    text-decoration: none;
+    font: 500 clamp(16px, 2vw, 21px)/1.2 Oswald, sans-serif;
+}
+
+.section-nav a:hover,
+.section-nav a:focus-visible {
+    color: #005590;
+}
+
+.bottom-nav,
+.bottom-nav.fixed {
+    display: none !important;
+}
+
+.home-section {
+    padding: 32px 0;
+}
+
+.home-section h2 {
+    color: #005590;
+}
+
+.home-section + .home-section {
+    background: #f5f5f5;
+}
+
+.product-badges {
+    display: flex;
+    flex-wrap: wrap;
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.product-badges .sticker {
+    position: static;
+    width: auto;
+    min-width: 33.3%;
+    max-width: 100%;
+    padding: 4px 7px;
+    font-size: 11px;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+.product-badges .sticker.custom {
+    background: #176188;
+}
+
+.product-toolbar {
+    align-items: center;
+    margin-bottom: 24px;
+    row-gap: 12px;
+}
+
+.single .product-toolbar .btn-wrap {
+    margin: 0;
+}
+
+.product-price {
+    display: grid;
+    place-items: center;
+    width: min(100%, 300px);
+    margin-inline-start: auto;
+    padding: 10px 0;
+    border: 1px solid #005590;
+    color: #005590;
+    text-align: center;
+    font: 600 clamp(26px, 2.7vw, 30px)/1.2 Oswald, sans-serif;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 991px) {
+    .section-nav ul {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        justify-content: safe center;
+    }
+
+    .section-nav li {
+        flex-shrink: 0;
+    }
+
+    .product-price {
+        margin-inline: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .site-header {
+        top: 0;
+    }
+
+    html {
+        scroll-padding-top: calc(var(--site-header-height, 135px) + 8px);
+    }
+}
