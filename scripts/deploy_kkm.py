@@ -130,6 +130,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--apply", action="store_true", help="Write to the live theme directory")
     parser.add_argument("--skip-revision", help="Leave the initial main commit in place")
+    parser.add_argument("--only-revision", help="Apply only the specified main commit")
     args = parser.parse_args()
 
     home = Path.home()
@@ -146,6 +147,9 @@ def main():
         revision = approved_commit()
         if not revision:
             print("Waiting for a successful CI run on the current main commit")
+            return
+        if args.only_revision and revision != args.only_revision:
+            print("Waiting for the requested revision: " + args.only_revision)
             return
         if revision == args.skip_revision:
             print("Initial revision skipped: " + revision)
