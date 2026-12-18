@@ -1,0 +1,113 @@
+name: KKM theme
+
+on:
+  push:
+    branches:
+      - main
+      - 'codex/**'
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: Upload theme files to kkm.kg
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Check PHP and JavaScript syntax
+        run: |
+          set -euo pipefail
+          test -f wp-content/themes/kkm/functions.php
+          find wp-content/themes/kkm -type f -name '*.php' -print0 | xargs -0 -r -n1 php -l
+          find wp-content/themes/kkm -type f -name '*.js' -print0 | xargs -0 -r -n1 node --check
+
+  production:
+    needs: check
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: production
+    concurrency:
+      group: kkm-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Install FTPS client
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y lftp
+
+      - name: Verify FTPS and publish tracked theme files
+        env:
+          FTPS_HOST: ${{ vars.FTPS_HOST }}
+          FTPS_THEME_DIR: ${{ vars.FTPS_THEME_DIR }}
+          FTPS_USERNAME: ${{ secrets.FTPS_USERNAME }}
+          LFTP_PASSWORD: ${{ secrets.FTPS_PASSWORD }}
+          PUBLISH_THEME: ${{ github.event_name == 'push' || inputs.deploy }}
+        run: |
+          set -euo pipefail
+
+          if [[ ! "$FTPS_HOST" =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]*$ ||
+                ! "$FTPS_USERNAME" =~ ^[a-zA-Z0-9_][a-zA-Z0-9_.@-]*$ ||
+                -z "$LFTP_PASSWORD" ]]; then
+            echo "::error::Configure FTPS_HOST, FTPS_USERNAME and FTPS_PASSWORD in the production environment."
+            exit 1
+          fi
+
+          case "$FTPS_THEME_DIR" in
+            /wp-content/themes/kkm|/www/kkm.kg/wp-content/themes/kkm) ;;
+            *)
+              echo "::error::FTPS_THEME_DIR must point to the existing kkm theme relative to the FTP account root."
+              exit 1
+              ;;
+          esac
+
+          upload_commands=""
+          if [[ "$PUBLISH_THEME" == "true" ]]; then
+            mkdir "$RUNNER_TEMP/kkm-release"
+            git archive HEAD wp-content/themes/kkm | tar -x -C "$RUNNER_TEMP/kkm-release"
+            cd "$RUNNER_TEMP/kkm-release/wp-content/themes/kkm"
+
+            # Upload shared helpers before entry points that include them.
+            upload_commands="
+              mirror --reverse --transfer-all --no-perms template-parts template-parts
+              mirror --reverse --transfer-all --no-perms js js
+              put functions.php -o functions.php
+              mirror --reverse --transfer-all --no-perms --no-symlinks --exclude-glob functions.php --exclude-glob 'template-parts/' --exclude-glob 'js/' . .
+            "
+          fi
+
+          lftp --norc -c "
+            set cmd:fail-exit yes
+            set net:timeout 20
+            set net:max-retries 2
+            set ftp:ssl-force yes
+            set ftp:ssl-protect-data yes
+            set ftp:ssl-protect-list yes
+            set ssl:verify-certificate yes
+            set xfer:use-temp-file yes
+            set xfer:temp-file-name .deploy-*
+            open --env-password -u \"$FTPS_USERNAME\" \"ftp://$FTPS_HOST:21\"
+            cd \"$FTPS_THEME_DIR\"
+            cat style.css > /dev/null
+            $upload_commands
+          "
+
+      - name: Check public homepage
+        if: github.event_name == 'push' || inputs.deploy
+        run: curl --fail --silent --show-error --location --max-time 30 --retry 2 --output /dev/null https://kkm.kg/
