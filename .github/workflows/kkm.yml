@@ -35,7 +35,9 @@ jobs:
 
   production:
     needs: check
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && vars.KKM_AUTO_DEPLOY == 'true'))
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     environment: production
@@ -70,7 +72,7 @@ jobs:
           fi
 
           case "$FTPS_THEME_DIR" in
-            /wp-content/themes/kkm|/www/kkm.kg/wp-content/themes/kkm) ;;
+            /|/wp-content/themes/kkm|/www/kkm.kg/wp-content/themes/kkm) ;;
             *)
               echo "::error::FTPS_THEME_DIR must point to the existing kkm theme relative to the FTP account root."
               exit 1
