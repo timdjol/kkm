@@ -350,21 +350,44 @@ html {
 }
 
 /* Text pages and rich-text fields */
+.kkm-text-page {
+    max-width: 78ch;
+    margin-inline: auto;
+    padding-inline-start: clamp(12px, 3vw, 28px);
+    border-inline-start: 2px solid #287e85;
+}
+
 .kkm-prose {
     color: #26323a;
     font: 400 1rem/1.65 "Open Sans", system-ui, sans-serif;
-    overflow-wrap: break-word;
+    overflow-wrap: anywhere;
 }
 
 .kkm-prose :is(h2, h3, h4, h5) {
-    margin: 1.35em 0 .55em;
+    margin: 1.5em 0 .55em;
     font-family: inherit;
     font-weight: 700;
     line-height: 1.3;
 }
 
+.kkm-text-page h2 {
+    font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+}
+
+.kkm-text-page h3 {
+    font-size: clamp(1.15rem, 2vw, 1.35rem);
+}
+
+.kkm-text-page :is(h2, h3, h4, h5):not(.has-text-align-center, .has-text-align-right) {
+    text-align: start;
+}
+
+.kkm-text-page :is(h2, h3, h4, h5):not(.has-text-color) {
+    color: inherit;
+}
+
 .kkm-prose :is(p, ul, ol, blockquote, figure, table) {
-    margin-block: 0 1em;
+    margin-block: 0 1.1em;
 }
 
 .kkm-prose > :first-child {
@@ -375,16 +398,52 @@ html {
     margin-bottom: 0;
 }
 
-.kkm-prose :is(ul, ol) {
-    padding-inline-start: 1.5em;
+.kkm-prose ul {
+    list-style: square outside;
+    padding-inline-start: 1.65em;
+}
+
+.kkm-prose ul > li::marker {
+    color: #aa4d17;
+}
+
+.kkm-prose ol {
+    list-style: "";
+    padding-inline-start: 0;
+}
+
+.kkm-prose ol > li {
+    position: relative;
+    padding-inline-start: 2.5em;
+}
+
+.kkm-prose ol > li::before {
+    content: var(--kkm-list-number-prefix, "") counter(list-item);
+    position: absolute;
+    inset-block-start: .08em;
+    inset-inline-start: 0;
+    display: grid;
+    place-items: center;
+    min-inline-size: 1.85em;
+    block-size: 1.85em;
+    padding-inline: .2em;
+    border: 1px solid #aa4d17;
+    border-radius: 1em;
+    color: #854014;
+    font-size: .8em;
+    font-weight: 600;
 }
 
 .kkm-prose li + li {
-    margin-top: .35em;
+    margin-top: .6em;
 }
 
-.kkm-prose li::marker {
-    color: #005590;
+.kkm-prose li > :is(ul, ol) {
+    margin-block: .4em 0;
+}
+
+.kkm-prose .kkm-update-steps {
+    --kkm-list-number-prefix: "2.";
 }
 
 .kkm-prose blockquote {
