@@ -150,3 +150,289 @@ html {
         scroll-padding-top: calc(var(--site-header-height, 135px) + 8px);
     }
 }
+
+/* Service centre */
+#service-center {
+    --kkm-service-accent: #005590;
+    --kkm-service-border: #c3d7df;
+}
+
+#service-center h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.kkm-repair-request {
+    margin: 0 0 28px;
+}
+
+.kkm-repair-request summary,
+.kkm-repair-form button {
+    width: fit-content;
+    max-width: 100%;
+    padding: 10px 22px;
+    background: var(--kkm-service-accent);
+    border: 1px solid var(--kkm-service-accent);
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    line-height: 1.35;
+}
+
+.kkm-repair-request summary:focus-visible,
+.kkm-repair-form :is(input, select, textarea, button):focus-visible {
+    outline: 2px solid var(--kkm-service-accent);
+    outline-offset: 3px;
+}
+
+.kkm-repair-request summary::marker {
+    color: #fff;
+}
+
+.kkm-repair-form {
+    display: grid;
+    gap: 14px;
+    max-width: 760px;
+    margin: 14px 0 0 auto;
+    padding: clamp(16px, 3vw, 26px);
+    border: 1px solid var(--kkm-service-border);
+    background: #f7fafb;
+}
+
+.kkm-repair-form__row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.kkm-repair-form label {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    font-weight: 600;
+}
+
+.kkm-repair-form :is(input, select, textarea) {
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    box-sizing: border-box;
+    padding: 8px 10px;
+    border: 1px solid #9db8c5;
+    background: #fff;
+    color: #222;
+    font: inherit;
+    font-weight: 400;
+}
+
+.kkm-repair-form select:disabled {
+    background: #eef2f4;
+    color: #52616a;
+}
+
+.kkm-repair-form textarea {
+    resize: vertical;
+}
+
+.kkm-repair-form__note,
+.kkm-repair-notice {
+    margin: 0;
+    font-size: .925rem;
+}
+
+.kkm-repair-notice {
+    padding: 9px 12px;
+    background: #fce8e6;
+    color: #841c1c;
+}
+
+.kkm-repair-notice.sent {
+    background: #e5f2e8;
+    color: #215332;
+}
+
+.kkm-repair-form button {
+    justify-self: end;
+}
+
+.kkm-service-intro {
+    margin-bottom: 22px;
+}
+
+.kkm-service-brands {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 22px;
+}
+
+.kkm-service-brand {
+    padding: 18px;
+    border: 1px solid var(--kkm-service-border);
+    background: #fff;
+}
+
+.kkm-service-brand__logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 68px;
+    padding: 8px 12px;
+    margin: 0 0 13px;
+    background: #f7fafb;
+    color: var(--kkm-service-accent);
+    font-size: 1.25rem;
+}
+
+.kkm-service-brand__logo img {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 42px;
+    object-fit: contain;
+}
+
+.kkm-service-brand p,
+.kkm-service-brand ul {
+    margin: 0;
+}
+
+.kkm-service-brand .kkm-service-brand__equipment {
+    margin-top: 10px;
+    font-weight: 600;
+}
+
+.kkm-service-brand ul {
+    padding-inline-start: 1.3em;
+}
+
+.kkm-repair-conditions {
+    margin-top: 22px;
+    padding: clamp(16px, 3vw, 26px);
+    border: 1px solid var(--kkm-service-border);
+    background: #fff;
+}
+
+.kkm-repair-conditions h3 {
+    color: var(--kkm-service-accent);
+    margin: 0 0 10px;
+}
+
+.kkm-repair-conditions__columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 16px 26px;
+}
+
+.kkm-repair-conditions__row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr));
+    gap: 16px 26px;
+}
+
+.kkm-repair-conditions__row + .kkm-repair-conditions__row {
+    margin-top: 16px;
+}
+
+.kkm-repair-conditions__column {
+    min-width: 0;
+    overflow-x: auto;
+}
+
+@media (min-width: 768px) {
+    .kkm-repair-conditions__row.wide-first {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    }
+
+    .kkm-repair-conditions__row.wide-last {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    }
+}
+
+/* Text pages and rich-text fields */
+.kkm-prose {
+    color: #26323a;
+    font: 400 1rem/1.65 "Open Sans", system-ui, sans-serif;
+    overflow-wrap: break-word;
+}
+
+.kkm-prose :is(h2, h3, h4, h5) {
+    margin: 1.35em 0 .55em;
+    font-family: inherit;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.kkm-prose :is(p, ul, ol, blockquote, figure, table) {
+    margin-block: 0 1em;
+}
+
+.kkm-prose > :first-child {
+    margin-top: 0;
+}
+
+.kkm-prose > :last-child {
+    margin-bottom: 0;
+}
+
+.kkm-prose :is(ul, ol) {
+    padding-inline-start: 1.5em;
+}
+
+.kkm-prose li + li {
+    margin-top: .35em;
+}
+
+.kkm-prose li::marker {
+    color: #005590;
+}
+
+.kkm-prose blockquote {
+    padding: 10px 16px;
+    border-inline-start: 3px solid #005590;
+    background: #f4f8fb;
+}
+
+.kkm-prose :is(img, video) {
+    max-width: 100%;
+    height: auto;
+}
+
+.kkm-prose table {
+    border-collapse: collapse;
+    max-width: 100%;
+}
+
+.kkm-prose .wp-block-table {
+    overflow-x: auto;
+}
+
+.kkm-prose :is(th, td) {
+    padding: 8px 12px;
+    border: 1px solid #c3d7df;
+    vertical-align: top;
+}
+
+.kkm-prose th {
+    background: #f2f7fa;
+}
+
+@media (max-width: 600px) {
+    .kkm-repair-conditions__row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .kkm-repair-form__row {
+        grid-template-columns: 1fr;
+    }
+
+    .kkm-repair-form button {
+        justify-self: stretch;
+        width: 100%;
+    }
+
+    .kkm-prose > table {
+        display: block;
+        overflow-x: auto;
+    }
+}
