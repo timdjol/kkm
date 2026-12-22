@@ -151,6 +151,156 @@ html {
     }
 }
 
+/* Automation programs */
+#automation {
+    background: #f4f6f8;
+}
+
+.kkm-program-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.kkm-program-grid .kkm-program-card {
+    display: flex;
+    flex: 1 1 28%;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid #005590;
+    background: #fff;
+    color: #26323a;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.kkm-program-grid .kkm-program-card:is(:hover, :focus-visible) {
+    background: #f5fafe;
+    color: #26323a;
+}
+
+.kkm-program-grid .kkm-program-card:focus-visible {
+    outline: 2px solid #005590;
+    outline-offset: 3px;
+}
+
+.kkm-program-grid--pairs .kkm-program-card {
+    flex-basis: 45%;
+}
+
+.kkm-program-card h3 {
+    margin: 0;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #c3d7df;
+    color: #005590;
+    font-size: clamp(1.2rem, 2vw, 1.5rem);
+}
+
+.kkm-program-card .kkm-program-card__summary {
+    flex-grow: 1;
+    margin: 0;
+}
+
+.kkm-program-price {
+    color: #005590;
+    font-weight: 700;
+}
+
+.kkm-program-card .kkm-program-price {
+    margin: auto 0 0;
+}
+
+.kkm-program-detail__intro {
+    row-gap: 18px;
+}
+
+.kkm-program-detail__intro img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin-inline: auto;
+}
+
+.kkm-program-detail__cover {
+    max-height: 440px;
+    object-fit: contain;
+    width: auto;
+}
+
+.kkm-program-detail__summary,
+.kkm-program-detail__feature,
+.kkm-program-detail__pricing {
+    padding: clamp(16px, 3vw, 24px);
+    border: 1px solid #c3d7df;
+}
+
+.kkm-program-detail__summary {
+    background: #f4f6f8;
+}
+
+.kkm-program-detail__downloads {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.kkm-program-detail__summary + .kkm-program-detail__downloads {
+    margin-top: 14px;
+}
+
+.kkm-program-detail__downloads .more {
+    flex: 1 1 210px;
+    text-align: center;
+}
+
+.kkm-program-detail__description,
+.kkm-program-detail__pricing {
+    margin-top: clamp(28px, 5vw, 52px);
+}
+
+.kkm-program-detail__description > h2 {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.kkm-program-detail__copy + .kkm-program-detail__features {
+    margin-top: 18px;
+}
+
+.kkm-program-detail__features {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+}
+
+@media (min-width: 768px) {
+    .kkm-program-detail__features {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .kkm-program-detail__feature:only-child {
+        grid-column: 1 / -1;
+    }
+}
+
+.kkm-program-detail__pricing {
+    scroll-margin-top: 12px;
+}
+
+@media (max-width: 900px) {
+    .kkm-program-grid .kkm-program-card {
+        flex-basis: 45%;
+    }
+}
+
+@media (max-width: 600px) {
+    .kkm-program-grid .kkm-program-card {
+        flex-basis: 100%;
+    }
+}
+
 /* Service centre */
 #service-center {
     --kkm-service-accent: #005590;
