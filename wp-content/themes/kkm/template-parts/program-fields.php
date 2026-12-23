@@ -19,6 +19,13 @@ function kkm_register_programs()
 }
 add_action('init', 'kkm_register_programs');
 
+add_filter('acf/fields/wysiwyg/toolbars', function ($toolbars) {
+    $toolbars['Program Summary'] = array(
+        1 => array('formatselect', 'fontselect', 'fontsizeselect', 'bold', 'italic', 'forecolor', 'bullist', 'numlist', 'link', 'unlink', 'undo', 'redo'),
+    );
+    return $toolbars;
+});
+
 add_action('admin_init', function () {
     if (!get_option('kkm_program_rewrite_ready')) {
         flush_rewrite_rules(false);
@@ -35,7 +42,9 @@ add_action('acf/init', function () {
                 'key' => 'field_kkm_program_summary',
                 'name' => 'kkm_program_summary',
                 'label' => 'Краткое описание',
-                'type' => 'text',
+                'type' => 'wysiwyg',
+                'toolbar' => 'program_summary',
+                'media_upload' => 0,
             ),
             array(
                 'key' => 'field_kkm_program_price',

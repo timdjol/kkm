@@ -2,7 +2,7 @@
 
 <?php while (have_posts()) : the_post(); ?>
     <?php
-    $summary = get_post_meta(get_the_ID(), 'kkm_program_summary', true);
+    $summary = wp_kses_post(get_field('field_kkm_program_summary') ?: '');
     $price = get_post_meta(get_the_ID(), 'kkm_program_price', true);
     $price_details = get_field('field_kkm_program_price_details');
     $gallery = array_filter(array_map('intval', (array) get_field('field_kkm_program_gallery')), 'wp_attachment_is_image');
@@ -58,8 +58,8 @@
                         <div class="<?php echo $gallery ? 'col-lg-7' : 'col-12'; ?>">
                             <?php if ($summary !== '') : ?>
                                 <div class="kkm-prose kkm-program-detail__summary">
-                                    <h2>Кратко о программе</h2>
-                                    <p><?php echo esc_html($summary); ?></p>
+                                    <h2>О программе</h2>
+                                    <div><?php echo $summary; ?></div>
                                 </div>
                             <?php endif; ?>
                             <?php if ($downloads) : ?>

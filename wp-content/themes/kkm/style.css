@@ -22,12 +22,13 @@ body {
 }
 
 html {
-    scroll-padding-top: calc(var(--site-header-height, 105px) + var(--wp-admin--admin-bar--height, 0px) + 8px);
+    --kkm-fixed-admin-bar: var(--wp-admin--admin-bar--height, 0px);
+    scroll-padding-top: calc(var(--site-header-height, 105px) + var(--kkm-fixed-admin-bar) + 8px);
 }
 
 .site-header {
     position: sticky;
-    top: var(--wp-admin--admin-bar--height, 0px);
+    top: calc(var(--kkm-fixed-admin-bar) - var(--site-header-top-height, 0px));
     z-index: 10;
     background: #fff;
     border-bottom: 2px solid #005590;
@@ -142,12 +143,12 @@ html {
 }
 
 @media (max-width: 600px) {
-    .site-header {
-        top: 0;
+    .kkm-repair-conditions__row {
+        grid-template-columns: minmax(0, 1fr);
     }
 
     html {
-        scroll-padding-top: calc(var(--site-header-height, 135px) + 8px);
+        --kkm-fixed-admin-bar: 0px;
     }
 }
 
@@ -212,6 +213,104 @@ html {
     margin: auto 0 0;
 }
 
+.kkm-program-card__body {
+    display: contents;
+}
+
+.kkm-program-grid--with-photos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+}
+
+@media (min-width: 901px) {
+    .kkm-program-grid--with-photos.kkm-program-grid--pairs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.kkm-program-card__cover {
+    width: 90%;
+    aspect-ratio: 6 / 5;
+    margin-inline: auto;
+    border: 1px solid #005590;
+}
+
+.kkm-program-card__cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.kkm-program-grid--with-photos .kkm-program-card__summary {
+    max-block-size: 6lh;
+    overflow: clip;
+}
+
+.kkm-program-grid--with-photos .kkm-program-price {
+    padding-top: 12px;
+    border-top: 1px solid #005590;
+}
+
+.kkm-program-grid--wide-preview .kkm-program-card {
+    flex: 1 1 100%;
+    flex-direction: row;
+    gap: clamp(16px, 3vw, 36px);
+    padding: 10px;
+}
+
+.kkm-program-card__photo {
+    display: grid;
+    place-items: center;
+    flex: 0 0 24%;
+    aspect-ratio: 5 / 6;
+    padding: 10px;
+    border: 1px solid #005590;
+}
+
+.kkm-program-card__photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
+}
+
+.kkm-program-grid--wide-preview .kkm-program-card__body {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+    padding: 4px 8px;
+}
+
+.kkm-program-grid--wide-preview .kkm-program-card h3 {
+    border-color: #005590;
+    font-size: clamp(1.25rem, 2.4vw, 1.8rem);
+}
+
+.kkm-program-grid--wide-preview .kkm-program-price {
+    padding-top: 12px;
+    border-top: 1px solid #005590;
+}
+
+@media (max-width: 600px) {
+    .kkm-program-grid--wide-preview .kkm-program-card {
+        flex-direction: column;
+    }
+
+    .kkm-program-card__photo {
+        flex: none;
+        aspect-ratio: 16 / 9;
+    }
+}
+
+.kkm-program-detail__price {
+    border: 0;
+}
+
 .kkm-program-detail__intro {
     row-gap: 18px;
 }
@@ -238,6 +337,10 @@ html {
 
 .kkm-program-detail__summary {
     background: #f4f6f8;
+}
+
+.kkm-program-detail__summary > div > :last-child {
+    margin-bottom: 0;
 }
 
 .kkm-program-detail__downloads {
@@ -272,11 +375,12 @@ html {
 .kkm-program-detail__features {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    align-items: start;
     gap: 18px;
 }
 
 .kkm-program-detail__feature {
+    display: flex;
+    flex-direction: column;
     min-width: 0;
     padding-block-start: 12px;
 }
@@ -285,7 +389,8 @@ html {
     margin: 0 0 12px;
     padding-bottom: 8px;
     border-bottom: 2px solid #005590;
-    font-size: calc(min(1.75rem, 1.3rem + .6vw) - 2pt);
+    font-size: clamp(1.125rem, 1.7vw, 1.375rem);
+    min-block-size: calc(2lh + 10px);
 }
 
 .kkm-program-detail__feature-copy {
@@ -306,7 +411,8 @@ html {
 }
 
 .kkm-program-detail__feature-toggle {
-    margin-top: 10px;
+    align-self: flex-start;
+    margin-top: auto;
     padding: 4px 0;
     border: 0;
     background: none;
@@ -315,6 +421,10 @@ html {
     font-weight: 600;
     text-decoration: underline;
     cursor: pointer;
+}
+
+.kkm-program-detail__feature-text:has(+ .kkm-program-detail__feature-toggle:not([hidden])) {
+    margin-bottom: 10px;
 }
 
 @media (min-width: 768px) {
@@ -341,11 +451,19 @@ html {
     .kkm-program-grid .kkm-program-card {
         flex-basis: 45%;
     }
+
+    .kkm-program-grid--with-photos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 @media (max-width: 600px) {
     .kkm-program-grid .kkm-program-card {
         flex-basis: 100%;
+    }
+
+    .kkm-program-grid--with-photos {
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 
@@ -360,99 +478,6 @@ html {
     margin-bottom: 20px;
 }
 
-.kkm-repair-request {
-    margin: 0 0 28px;
-}
-
-.kkm-repair-request summary,
-.kkm-repair-form button {
-    width: fit-content;
-    max-width: 100%;
-    padding: 10px 22px;
-    background: var(--kkm-service-accent);
-    border: 1px solid var(--kkm-service-accent);
-    color: #fff;
-    cursor: pointer;
-    font: inherit;
-    line-height: 1.35;
-}
-
-.kkm-repair-request summary:focus-visible,
-.kkm-repair-form :is(input, select, textarea, button):focus-visible {
-    outline: 2px solid var(--kkm-service-accent);
-    outline-offset: 3px;
-}
-
-.kkm-repair-request summary::marker {
-    color: #fff;
-}
-
-.kkm-repair-form {
-    display: grid;
-    gap: 14px;
-    max-width: 760px;
-    margin: 14px 0 0 auto;
-    padding: clamp(16px, 3vw, 26px);
-    border: 1px solid var(--kkm-service-border);
-    background: #f7fafb;
-}
-
-.kkm-repair-form__row {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-}
-
-.kkm-repair-form label {
-    display: grid;
-    gap: 6px;
-    margin: 0;
-    font-weight: 600;
-}
-
-.kkm-repair-form :is(input, select, textarea) {
-    width: 100%;
-    min-width: 0;
-    min-height: 42px;
-    box-sizing: border-box;
-    padding: 8px 10px;
-    border: 1px solid #9db8c5;
-    background: #fff;
-    color: #222;
-    font: inherit;
-    font-weight: 400;
-}
-
-.kkm-repair-form select:disabled {
-    background: #eef2f4;
-    color: #52616a;
-}
-
-.kkm-repair-form textarea {
-    resize: vertical;
-}
-
-.kkm-repair-form__note,
-.kkm-repair-notice {
-    margin: 0;
-    font-size: .925rem;
-}
-
-.kkm-repair-notice {
-    padding: 9px 12px;
-    background: #fce8e6;
-    color: #841c1c;
-}
-
-.kkm-repair-notice.sent {
-    background: #e5f2e8;
-    color: #215332;
-}
-
-.kkm-repair-form button {
-    justify-self: end;
-}
-
 .kkm-service-intro {
     margin-bottom: 22px;
 }
@@ -464,7 +489,7 @@ html {
 }
 
 .kkm-service-brand {
-    padding: 18px;
+    padding: 6px 18px 18px;
     border: 1px solid var(--kkm-service-border);
     background: #fff;
 }
@@ -677,15 +702,6 @@ html {
 @media (max-width: 600px) {
     .kkm-repair-conditions__row {
         grid-template-columns: minmax(0, 1fr);
-    }
-
-    .kkm-repair-form__row {
-        grid-template-columns: 1fr;
-    }
-
-    .kkm-repair-form button {
-        justify-self: stretch;
-        width: 100%;
     }
 
     .kkm-prose > table {
