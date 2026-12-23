@@ -157,6 +157,10 @@ html {
     background: #f4f6f8;
 }
 
+#automation > .container > h2 {
+    margin-bottom: 24px;
+}
+
 .kkm-program-grid {
     display: flex;
     flex-wrap: wrap;
