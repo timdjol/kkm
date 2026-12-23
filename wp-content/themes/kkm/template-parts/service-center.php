@@ -1,14 +1,4 @@
 <?php
-$equipment = kkm_service_equipment();
-$status = isset($_GET['repair-request']) && is_string($_GET['repair-request'])
-    ? sanitize_key(wp_unslash($_GET['repair-request']))
-    : '';
-$messages = array(
-    'sent' => 'Заявка отправлена.',
-    'invalid' => 'Проверьте поля заявки и отправьте её ещё раз.',
-    'failed' => 'Не удалось отправить заявку. Попробуйте ещё раз или позвоните в сервисный центр.',
-);
-$status = isset($messages[$status]) ? $status : '';
 $repair_rows = array();
 foreach (get_field('field_kkm_repair_rows', 'option') ?: array() as $row) {
     $columns = array();
@@ -27,58 +17,6 @@ foreach (get_field('field_kkm_repair_rows', 'option') ?: array() as $row) {
     }
 }
 ?>
-
-<?php if ($equipment) : ?>
-    <details id="service-request" class="kkm-repair-request"<?php if ($status) echo ' open'; ?>>
-        <summary>Оставить заявку</summary>
-        <form class="kkm-repair-form" method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
-            <input type="hidden" name="action" value="kkm_repair_request">
-            <?php wp_nonce_field('kkm_repair_request', 'repair_nonce', false); ?>
-            <div hidden><label>Сайт компании <input name="company_website" tabindex="-1" autocomplete="off"></label></div>
-            <?php if ($status) : ?>
-                <p class="kkm-repair-notice <?php echo esc_attr($status); ?>" role="status"><?php echo esc_html($messages[$status]); ?></p>
-            <?php endif; ?>
-            <div class="kkm-repair-form__row">
-                <label>Вид оборудования
-                    <select name="equipment_type" required>
-                        <option value="">Выберите вид</option>
-                        <?php foreach ($equipment as $type => $models) : ?>
-                            <option value="<?php echo esc_attr($type); ?>"><?php echo esc_html($type); ?></option>
-                        <?php endforeach; ?>
-                    </select>
-                </label>
-                <label>Модель оборудования
-                    <select name="equipment_model" required>
-                        <option value="">Выберите модель</option>
-                        <?php foreach ($equipment as $type => $models) : ?>
-                            <optgroup label="<?php echo esc_attr($type); ?>">
-                                <?php foreach ($models as $model) : ?>
-                                    <option value="<?php echo esc_attr($model); ?>"><?php echo esc_html($model); ?></option>
-                                <?php endforeach; ?>
-                            </optgroup>
-                        <?php endforeach; ?>
-                    </select>
-                </label>
-            </div>
-            <label>Описание неисправности
-                <textarea name="fault" rows="4" maxlength="2000" required></textarea>
-            </label>
-            <label>Место покупки
-                <textarea name="purchase" rows="2" maxlength="500" placeholder="Когда и где купили, продавец и его контакты" required></textarea>
-            </label>
-            <div class="kkm-repair-form__row">
-                <label>ФИО или название организации
-                    <input name="customer" maxlength="150" required>
-                </label>
-                <label>Телефон контактного лица
-                    <input type="tel" name="phone" maxlength="30" autocomplete="tel" inputmode="tel" required>
-                </label>
-            </div>
-            <p class="kkm-repair-form__note">Заявка не является обязательством сервисного центра принять технику на ремонт и выполнить ремонт.</p>
-            <button type="submit">Отправить заявку</button>
-        </form>
-    </details>
-<?php endif; ?>
 
 <?php if ($content) : ?>
     <div class="kkm-prose kkm-service-intro"><?php echo wp_kses_post($content); ?></div>
@@ -124,7 +62,7 @@ foreach (get_field('field_kkm_repair_rows', 'option') ?: array() as $row) {
         <?php endforeach; ?>
     <?php else : ?>
         <div class="kkm-prose">
-            <p>Опишите неисправность и укажите модель оборудования в заявке. Сервисный центр свяжется с вами, чтобы уточнить порядок приёма техники.</p>
+            <p>Позвоните в сервисный центр, чтобы уточнить условия приёма техники. Подготовьте модель оборудования и описание неисправности.</p>
         </div>
     <?php endif; ?>
 </div>

@@ -1,12 +1,17 @@
 const siteHeader = document.querySelector('.site-header');
+const siteHeaderTop = siteHeader?.querySelector('header');
 
-if (siteHeader) {
+if (siteHeaderTop) {
     function updateHeaderHeight() {
-        document.documentElement.style.setProperty('--site-header-height', siteHeader.offsetHeight + 'px');
+        const upperHeight = siteHeaderTop.offsetHeight;
+        document.documentElement.style.setProperty('--site-header-top-height', upperHeight + 'px');
+        document.documentElement.style.setProperty('--site-header-height', (siteHeader.offsetHeight - upperHeight) + 'px');
     }
 
     updateHeaderHeight();
     if (typeof ResizeObserver !== 'undefined') {
-        new ResizeObserver(updateHeaderHeight).observe(siteHeader);
+        const observer = new ResizeObserver(updateHeaderHeight);
+        observer.observe(siteHeader);
+        observer.observe(siteHeaderTop);
     }
 }

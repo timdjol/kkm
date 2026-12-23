@@ -1,28 +1,5 @@
 <?php
 
-function kkm_service_equipment()
-{
-    $rows = get_field('kkm_service_equipment', 'option');
-    if (!$rows) {
-        return array(
-            'Прикассовые весы' => array('MERTECH M-ER 335 ACLP-150.20', 'TXXHD Bluetooth'),
-            'Весы с печатью этикеток' => array('MERTECH M-ER 725', 'MERTECH M-ER 727'),
-            'Терминалы сбора данных' => array('MERTECH MovFast S55', 'CipherLab 8001'),
-        );
-    }
-
-    $equipment = array();
-    foreach ($rows as $row) {
-        $type = trim($row['type'] ?? '');
-        $models = array_filter(array_map('trim', preg_split('/\R/u', $row['models'] ?? '')));
-        if ($type !== '' && $models) {
-            $equipment[$type] = array_unique(array_merge($equipment[$type] ?? array(), $models));
-        }
-    }
-
-    return $equipment;
-}
-
 function kkm_service_brands()
 {
     $brands = get_field('kkm_service_brands', 'option');
@@ -53,19 +30,6 @@ add_action('acf/init', function () {
                     array('key' => 'field_kkm_service_brand_name', 'name' => 'name', 'label' => 'Бренд', 'type' => 'text', 'required' => 1),
                     array('key' => 'field_kkm_service_brand_logo', 'name' => 'logo', 'label' => 'Логотип', 'type' => 'image', 'return_format' => 'id'),
                     array('key' => 'field_kkm_service_brand_equipment', 'name' => 'equipment', 'label' => 'Оборудование (по одному пункту на строку)', 'type' => 'textarea'),
-                ),
-            ),
-            array(
-                'key' => 'field_kkm_service_equipment',
-                'name' => 'kkm_service_equipment',
-                'label' => 'Виды и модели оборудования',
-                'instructions' => 'Пустой список показывает примеры. Заполните список, чтобы задать свои виды и модели.',
-                'type' => 'repeater',
-                'layout' => 'table',
-                'button_label' => 'Добавить вид оборудования',
-                'sub_fields' => array(
-                    array('key' => 'field_kkm_service_equipment_type', 'name' => 'type', 'label' => 'Вид оборудования', 'type' => 'text', 'required' => 1),
-                    array('key' => 'field_kkm_service_equipment_models', 'name' => 'models', 'label' => 'Модели (по одной на строку)', 'type' => 'textarea', 'required' => 1),
                 ),
             ),
             array(
@@ -108,13 +72,6 @@ add_action('acf/init', function () {
                     ),
                 ),
             ),
-            array(
-                'key' => 'field_kkm_service_email',
-                'name' => 'kkm_service_email',
-                'label' => 'Почта для заявок на ремонт',
-                'instructions' => 'Если не заполнена, заявки поступают на второй email из контактных данных.',
-                'type' => 'email',
-            ),
         ),
         'location' => array(array(array(
             'param' => 'options_page',
@@ -146,48 +103,3 @@ add_action('acf/input/admin_enqueue_scripts', function () {
         wp_enqueue_script('kkm-repair-editor', get_theme_file_uri('js/repair-editor.js'), array('acf-input'), '1.1', true);
     }
 });
-
-function kkm_submit_repair_request()
-{
-    $read = static function ($key) {
-        $value = $_POST[$key] ?? '';
-        return is_string($value) ? wp_unslash($value) : '';
-    };
-    $respond = static function ($status) {
-        wp_safe_redirect(home_url('/?repair-request=' . $status . '#service-request'), 303);
-        exit;
-    };
-
-    if ($read('company_website') !== '' || !wp_verify_nonce($read('repair_nonce'), 'kkm_repair_request')) {
-        $respond('invalid');
-    }
-
-    $type = sanitize_text_field($read('equipment_type'));
-    $model = sanitize_text_field($read('equipment_model'));
-    $fault = sanitize_textarea_field($read('fault'));
-    $purchase = sanitize_textarea_field($read('purchase'));
-    $customer = sanitize_text_field($read('customer'));
-    $phone = sanitize_text_field($read('phone'));
-    $equipment = kkm_service_equipment();
-
-    if (!in_array($model, $equipment[$type] ?? array(), true)
-        || $fault === '' || $purchase === '' || $customer === ''
-        || !preg_match('/^\+?[0-9 ()-]{7,30}$/D', $phone)
-        || strlen(preg_replace('/\D/', '', $phone)) < 7
-        || mb_strlen($fault) > 2000 || mb_strlen($purchase) > 500
-        || mb_strlen($customer) > 150) {
-        $respond('invalid');
-    }
-
-    $recipient = get_field('kkm_service_email', 'option') ?: get_field('email2', 'option');
-    if (!is_email($recipient)) {
-        $recipient = get_option('admin_email');
-    }
-    $message = "Вид оборудования: $type\nМодель: $model\nНеисправность: $fault\n"
-        . "Сведения о покупке: $purchase\nВладелец: $customer\nТелефон: $phone";
-
-    $respond(wp_mail($recipient, 'Заявка в сервисный центр KKM', $message) ? 'sent' : 'failed');
-}
-
-add_action('admin_post_nopriv_kkm_repair_request', 'kkm_submit_repair_request');
-add_action('admin_post_kkm_repair_request', 'kkm_submit_repair_request');
