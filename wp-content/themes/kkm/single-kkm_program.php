@@ -85,9 +85,13 @@
                     <?php if ($features) : ?>
                         <div class="kkm-program-detail__features">
                             <?php foreach ($features as $feature) : ?>
+                                <?php $content_id = wp_unique_id('program-feature-'); ?>
                                 <article class="kkm-prose kkm-program-detail__feature">
-                                    <h3><?php echo esc_html($feature['title']); ?></h3>
-                                    <?php echo wp_kses_post($feature['text']); ?>
+                                    <h3 class="kkm-program-detail__feature-title"><?php echo esc_html($feature['title']); ?></h3>
+                                    <div class="kkm-program-detail__feature-text" id="<?php echo esc_attr($content_id); ?>">
+                                        <div class="kkm-program-detail__feature-copy"><?php echo wp_kses_post($feature['text']); ?></div>
+                                    </div>
+                                    <button class="kkm-program-detail__feature-toggle" type="button" aria-controls="<?php echo esc_attr($content_id); ?>" aria-expanded="false" hidden>Показать больше</button>
                                 </article>
                             <?php endforeach; ?>
                         </div>

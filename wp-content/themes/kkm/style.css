@@ -272,7 +272,49 @@ html {
 .kkm-program-detail__features {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
+    align-items: start;
     gap: 18px;
+}
+
+.kkm-program-detail__feature {
+    min-width: 0;
+    padding-block-start: 12px;
+}
+
+.kkm-program-detail__feature .kkm-program-detail__feature-title {
+    margin: 0 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #005590;
+    font-size: calc(min(1.75rem, 1.3rem + .6vw) - 2pt);
+}
+
+.kkm-program-detail__feature-copy {
+    display: flow-root;
+}
+
+.kkm-program-detail__feature-copy > :first-child {
+    margin-block-start: 0;
+}
+
+.kkm-program-detail__feature-copy > :last-child {
+    margin-block-end: 0;
+}
+
+.kkm-program-detail__feature-text.is-collapsed {
+    max-block-size: 6lh;
+    overflow: clip;
+}
+
+.kkm-program-detail__feature-toggle {
+    margin-top: 10px;
+    padding: 4px 0;
+    border: 0;
+    background: none;
+    color: #005590;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
 }
 
 @media (min-width: 768px) {
@@ -282,6 +324,12 @@ html {
 
     .kkm-program-detail__feature:only-child {
         grid-column: 1 / -1;
+    }
+}
+
+@media (min-width: 1200px) {
+    .kkm-program-detail__features {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
 
