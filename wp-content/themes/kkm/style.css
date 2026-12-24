@@ -713,3 +713,30 @@ html {
         overflow-x: auto;
     }
 }
+
+/* Contact map */
+.kkm-contact-map {
+    padding-block: 32px 44px;
+}
+
+.kkm-contact-map__details {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.kkm-contact-map__details h2 {
+    margin: 0;
+    font-size: clamp(20px, 3vw, 26px);
+    color: #005590;
+}
+
+.kkm-contact-map__embed {
+    display: block;
+    width: 100%;
+    height: clamp(300px, 42vw, 440px);
+    border: 1px solid #c3d7df;
+}
