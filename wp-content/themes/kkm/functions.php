@@ -2,6 +2,7 @@
 
 require_once __DIR__ . '/template-parts/catalog-fields.php';
 require_once __DIR__ . '/template-parts/product-offers.php';
+require_once __DIR__ . '/template-parts/mail.php';
 require_once __DIR__ . '/template-parts/service-center-fields.php';
 require_once __DIR__ . '/template-parts/program-fields.php';
 
