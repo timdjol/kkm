@@ -882,3 +882,24 @@ html {
     height: clamp(300px, 42vw, 440px);
     border: 1px solid #c3d7df;
 }
+
+.more.kkm-sending,
+.kkm-offer-dialog__form .more.kkm-sending {
+    padding-left: 48px;
+    border-color: #005590;
+    background: #005590 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Ccircle cx='12' cy='12' r='9' opacity='.35'/%3E%3Cpath d='M12 3a9 9 0 0 1 9 9' stroke-linecap='round'%3E%3CanimateTransform attributeName='transform' type='rotate' from='0 12 12' to='360 12 12' dur='.9s' repeatCount='indefinite'/%3E%3C/path%3E%3C/svg%3E") 16px center / 20px no-repeat;
+    color: #fff;
+    cursor: progress;
+    opacity: 1;
+    transition: none;
+}
+
+.kkm-sending-note {
+    margin: 8px 0 0;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.kkm-sending ~ .wpcf7-spinner {
+    display: none;
+}
