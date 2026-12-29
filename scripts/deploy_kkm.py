@@ -17,7 +17,7 @@ from urllib.request import Request, urlopen
 REPOSITORY = "https://api.github.com/repos/timdjol/kkm"
 WORKFLOW = REPOSITORY + "/actions/workflows/kkm.yml/runs?branch=main&event=push&per_page=1"
 THEME = PurePosixPath("wp-content/themes/kkm")
-SOURCE_SUFFIXES = {".php", ".css", ".js"}
+SOURCE_SUFFIXES = {".php", ".css", ".js", ".svg", ".png", ".jpg", ".jpeg", ".webp", ".woff", ".woff2"}
 
 
 def github_request(url):
