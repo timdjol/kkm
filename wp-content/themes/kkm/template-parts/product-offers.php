@@ -92,7 +92,7 @@ function kkm_submit_product_offer()
         $redirect('invalid');
     }
 
-    $recipient = sanitize_email((string) get_field('email1', 'option'));
+    $recipient = sanitize_email((string) get_field('email2', 'option'));
     if (!is_email($recipient)) {
         $redirect('failed');
     }
