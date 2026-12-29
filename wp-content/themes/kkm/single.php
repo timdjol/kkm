@@ -13,16 +13,16 @@
 
 <div class="single">
     <div class="container">
+        <?php $product_offer = kkm_product_offer(get_queried_object_id()); ?>
         <div class="row product-toolbar">
             <div class="col-lg-5">
                 <div class="btn-wrap">
                     <a class="more" href="<?php echo esc_url(home_url('/#device')); ?>">← Вернуться к каталогу товаров</a>
                 </div>
             </div>
-            <?php $price = get_field('price'); ?>
-            <?php if ($price !== null && $price !== false && $price !== '') : ?>
+            <?php if ($product_offer['primary'] !== '') : ?>
                 <div class="col-lg-7">
-                    <div class="product-price">Цена: <?php echo esc_html($price); ?> сом</div>
+                    <div class="product-price<?php if ($product_offer['secondary'] !== '') echo ' kkm-product-offer__primary'; ?>">Цена: <?php echo esc_html($product_offer['primary']); ?> сом</div>
                 </div>
             <?php endif; ?>
         </div>
@@ -42,6 +42,9 @@
                 </div>
             </div>
             <div class="col-lg-7">
+                <?php if ($product_offer['secondary'] !== '') : ?>
+                    <?php get_template_part('template-parts/product-offer'); ?>
+                <?php endif; ?>
                 <?php if (have_posts()) : while (have_posts()) : the_post(); ?>
                         <h4>Описание</h4>
                         <?php if (get_field('is_sale')) : ?>
@@ -67,9 +70,11 @@
                     </div>
                 <?php endif; ?>
 
-                <div class="btn-wrap">
-                    <a href="#order" class="more">Оставить заявку</a>
-                </div>
+                <?php if ($product_offer['secondary'] === '') : ?>
+                    <div class="btn-wrap">
+                        <a href="#order" class="more">Оставить заявку</a>
+                    </div>
+                <?php endif; ?>
             </div>
         </div>
         <?php
@@ -125,13 +130,7 @@
                                         <?php endif; ?>
                                         <h4><?php the_title(); ?></h4>
                                     </a>
-                                    <?php
-                                    $price = get_field('price');
-                                    if ($price) : ?>
-                                        <div class="price"><?= $price ?> сом</div>
-                                    <?php else : ?>
-                                        <div class="price str"><?php the_field('phone3', 'option') ?></div>
-                                    <?php endif ?>
+                                    <?php get_template_part('template-parts/product-card-price'); ?>
 
                                 </div>
                     <?php

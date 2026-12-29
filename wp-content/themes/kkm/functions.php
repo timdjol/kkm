@@ -1,6 +1,7 @@
 <?php
 
 require_once __DIR__ . '/template-parts/catalog-fields.php';
+require_once __DIR__ . '/template-parts/product-offers.php';
 require_once __DIR__ . '/template-parts/service-center-fields.php';
 require_once __DIR__ . '/template-parts/program-fields.php';
 
@@ -22,12 +23,16 @@ function kkm_enqueue_assets()
     $theme_uri = get_template_directory_uri();
 
     wp_enqueue_style('main', $theme_uri . '/css/main.min.css', array(), '3.7');
-    wp_enqueue_style('style', $theme_uri . '/style.css', array('main'), '1.17');
+    wp_enqueue_style('style', $theme_uri . '/style.css', array('main'), '1.18');
     wp_enqueue_script('kkm-section-navigation', $theme_uri . '/js/section-navigation.js', array(), '1.1', true);
     wp_enqueue_script('scripts', $theme_uri . '/js/scripts.min.js', array(), '2.1');
 
     if (is_singular('kkm_program')) {
         wp_enqueue_script('kkm-program-features', $theme_uri . '/js/program-features.js', array(), '1.0', true);
+    }
+
+    if (is_singular('post') && kkm_product_offer(get_queried_object_id())['secondary'] !== '') {
+        wp_enqueue_script('kkm-product-offer', $theme_uri . '/js/product-offer.js', array(), '1.0', true);
     }
 }
 add_action('wp_enqueue_scripts', 'kkm_enqueue_assets');

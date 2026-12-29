@@ -29,6 +29,7 @@
 						</div>
 					</div>
 					<div class="col-lg-8">
+						<?php $product_offer = kkm_product_offer(get_queried_object_id()); ?>
 						<?php the_title()?>
 						<?php
 				if (have_rows('files')) : ?>
@@ -45,7 +46,12 @@
 						</div>
 					</div>
 				<?php endif; ?>
-						<?php if (get_field('price')) : ?>
+						<?php if ($product_offer['secondary'] !== '') : ?>
+							<?php if ($product_offer['primary'] !== '') : ?>
+								<div class="product-price kkm-product-offer__primary">Цена: <?php echo esc_html($product_offer['primary']); ?> сом</div>
+							<?php endif; ?>
+							<?php get_template_part('template-parts/product-offer'); ?>
+						<?php elseif (get_field('price')) : ?>
 							<div class="price_title">Цена: </div>
 							<?php
 							$price = intval(get_field('price'));
@@ -58,9 +64,11 @@
 								<div class="price"><?php the_field('price') ?> сом</div>
 							<?php endif ?>
 						<?php endif ?>
-						<div class="btn-wrap">
-							<a href="#order" class="more">Оставить заявку</a>
-						</div>
+						<?php if ($product_offer['secondary'] === '') : ?>
+							<div class="btn-wrap">
+								<a href="#order" class="more">Оставить заявку</a>
+							</div>
+						<?php endif; ?>
 					</div>
 				</div>
 				<?php
@@ -113,9 +121,12 @@
 										<?php kkm_product_badges(); ?>
 										<h4><?php the_title(); ?></h4>
 										<?php
+										$related_offer = kkm_product_offer(get_the_ID());
 											$price = intval(get_field('price'));
 											$sale = intval(get_field('sale_price'));
-											if (get_field('sale_price')) : ?>
+										if ($related_offer['secondary'] !== '') : ?>
+											<?php get_template_part('template-parts/product-card-price'); ?>
+										<?php elseif (get_field('sale_price')) : ?>
 												<div class="price ins"><?php the_field('price') ?> сом</div>
 												<div class="sticker sale">Скидка <?php echo $price - $sale; ?> сом</div>
 												<div class="sale_price"><?php echo $sale ?> сом</div>
