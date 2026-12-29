@@ -47,13 +47,7 @@ foreach ( $cats as $cat ) {
 									<?php endif; ?>
 									<h4><?php the_title(); ?></h4>
 								</a>
-									<?php
-									$price = get_field('price');
-									if ($price) : ?>
-										<div class="price"><?= $price ?> сом</div>
-								    <?php else : ?>
-								        <div class="price str"><?php the_field('phone3', 'option') ?></div>
-									<?php endif ?>
+									<?php get_template_part('template-parts/product-card-price'); ?>
 								
 							</div>
 							</div>

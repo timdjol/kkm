@@ -126,6 +126,144 @@ html {
     overflow-wrap: anywhere;
 }
 
+.product-card-pricing .price {
+    min-height: auto;
+}
+
+.product-card-pricing__comment {
+    display: -webkit-box;
+    min-height: 2.7em;
+    margin-top: 4px;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow-wrap: anywhere;
+    color: #26323a;
+    text-align: left;
+    font-size: 13px;
+    line-height: 1.35;
+}
+
+.kkm-product-offer__primary,
+.kkm-product-offer__price {
+    width: 100%;
+    max-width: 300px;
+    margin-inline: 0;
+}
+
+.kkm-product-offer__primary {
+    font-size: clamp(22px, 2.3vw, 28px);
+}
+
+.kkm-product-offer {
+    margin-bottom: 24px;
+    padding-block: 14px;
+    border-block: 2px solid #005590;
+}
+
+.kkm-product-offer__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+    align-items: center;
+    gap: 12px 24px;
+}
+
+.kkm-product-offer__price {
+    font-size: clamp(32px, 3.3vw, 44px);
+}
+
+.kkm-product-offer p {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.kkm-product-offer__comment {
+    align-self: stretch;
+    padding: 12px 16px;
+    border: 1px solid #c3d7df;
+}
+
+.kkm-product-offer .more {
+    justify-self: start;
+    margin: 0;
+}
+
+.kkm-product-offer p.kkm-product-offer__notice {
+    margin-top: 12px;
+    color: #005590;
+}
+
+.kkm-offer-dialog {
+    width: min(500px, calc(100% - 32px));
+    max-height: calc(100% - 32px);
+    padding: 0;
+    border: 1px solid #005590;
+    color: #26323a;
+}
+
+.kkm-offer-dialog::backdrop {
+    background: rgb(0 0 0 / 45%);
+}
+
+.kkm-offer-dialog__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    background: #005590;
+    color: #fff;
+}
+
+.kkm-offer-dialog__header h2 {
+    margin: 0;
+    color: inherit;
+    font-size: 24px;
+}
+
+.kkm-offer-dialog__header button {
+    padding: 0 6px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+.kkm-offer-dialog__form {
+    display: grid;
+    gap: 14px;
+    padding: 20px;
+}
+
+.kkm-offer-dialog__form label {
+    display: grid;
+    gap: 5px;
+}
+
+.kkm-offer-dialog__form input:not([type="hidden"]) {
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 10px;
+    border: 1px solid #7999aa;
+}
+
+.kkm-offer-dialog__form .more {
+    justify-self: end;
+    margin: 0;
+    background: #005590;
+    color: #fff;
+}
+
+@media (max-width: 575px) {
+    .kkm-product-offer__grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .kkm-product-offer__grid .more {
+        grid-row: 4;
+    }
+}
+
 @media (max-width: 991px) {
     .section-nav ul {
         flex-wrap: nowrap;
