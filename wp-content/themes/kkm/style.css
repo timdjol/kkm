@@ -126,6 +126,38 @@ html {
     overflow-wrap: anywhere;
 }
 
+/* Titles keep their full height; cards in a row stretch and prices line up. */
+.products-item h4 {
+    height: auto !important;
+}
+
+.row > [class*="col-"] > .products-item {
+    display: flex;
+    flex-direction: column;
+    height: calc(100% - 20px);
+}
+
+.owl-stage:has(.products-item),
+.owl-stage .owl-item:has(> .products-item) {
+    display: flex;
+}
+
+.owl-item > .products-item {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.products-item > .product-card-pricing {
+    margin-top: auto;
+}
+
+/* Reserve the underline so hovering does not move the category links. */
+.tab a,
+.tab button {
+    border-bottom: 2px solid transparent;
+}
+
 .product-card-pricing .price {
     min-height: auto;
 }
