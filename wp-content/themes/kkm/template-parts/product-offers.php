@@ -86,10 +86,16 @@ function kkm_submit_product_offer()
     $digits = preg_replace('/\D/', '', $phone);
 
     if (!wp_verify_nonce($read_field('offer_nonce'), 'kkm_product_offer_' . $product_id)
-        || $read_field('website') !== '' || $offer['secondary'] === ''
+        || $offer['secondary'] === ''
         || $organization === '' || mb_strlen($organization) > 120 || $contact === '' || mb_strlen($contact) > 120
         || !preg_match('/^\+?[0-9 ()-]{7,32}$/D', $phone) || strlen($digits) < 7 || strlen($digits) > 15) {
         $redirect('invalid');
+    }
+
+    $robot_reason = kkm_form_robot_reason(array($organization, $contact));
+    if ($robot_reason !== '') {
+        error_log('KKM form blocked: ' . $robot_reason);
+        $redirect('blocked');
     }
 
     $recipient = sanitize_email((string) get_field('email2', 'option'));

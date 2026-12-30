@@ -5,6 +5,7 @@ $status = $_GET['offer-request'] ?? '';
 $messages = array(
     'sent' => 'Заявка отправлена.',
     'invalid' => 'Проверьте название организации, ФИО и телефон и отправьте заявку ещё раз.',
+    'blocked' => kkm_form_blocked_message(),
     'failed' => 'Не удалось отправить заявку. Попробуйте ещё раз или позвоните нам.',
 );
 ?>
@@ -31,7 +32,9 @@ $messages = array(
         <input type="hidden" name="action" value="kkm_product_offer">
         <input type="hidden" name="product_id" value="<?php echo esc_attr($product_id); ?>">
         <?php wp_nonce_field('kkm_product_offer_' . $product_id, 'offer_nonce', false); ?>
-        <div hidden><label>Сайт <input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <input type="hidden" name="_kkm_token" value="<?php echo esc_attr(kkm_form_token()); ?>">
+        <input type="hidden" name="_kkm_proof" value="">
+        <?php echo kkm_form_trap_field(); ?>
         <label>Название организации / маркета
             <input type="text" name="organization" maxlength="120" autocomplete="organization" required>
         </label>

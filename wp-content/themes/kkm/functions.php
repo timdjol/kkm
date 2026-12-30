@@ -1,6 +1,7 @@
 <?php
 
 require_once __DIR__ . '/template-parts/catalog-fields.php';
+require_once __DIR__ . '/template-parts/form-protection.php';
 require_once __DIR__ . '/template-parts/product-offers.php';
 require_once __DIR__ . '/template-parts/mail.php';
 require_once __DIR__ . '/template-parts/service-center-fields.php';
@@ -27,6 +28,7 @@ function kkm_enqueue_assets()
     wp_enqueue_style('style', $theme_uri . '/style.css', array('main'), '1.22');
     wp_enqueue_script('kkm-section-navigation', $theme_uri . '/js/section-navigation.js', array(), '1.1', true);
     wp_enqueue_script('scripts', $theme_uri . '/js/scripts.min.js', array(), '2.1');
+    wp_enqueue_script('kkm-form-protection', $theme_uri . '/js/form-protection.js', array(), '1.0', true);
     wp_enqueue_script('kkm-form-progress', $theme_uri . '/js/form-progress.js', array(), '1.0', true);
 
     if (is_singular('kkm_program')) {
