@@ -366,7 +366,21 @@ html {
 .kkm-program-grid--with-photos {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    align-items: start;
+}
+
+/* Cards in one row share title, photo, description and price heights. */
+.kkm-program-grid--with-photos .kkm-program-card {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+}
+
+.kkm-program-grid--with-photos .kkm-program-card h3 {
+    grid-row: 1;
+}
+
+.kkm-program-grid--with-photos .kkm-program-card__cover {
+    grid-row: 2;
 }
 
 @media (min-width: 901px) {
@@ -390,11 +404,15 @@ html {
 }
 
 .kkm-program-grid--with-photos .kkm-program-card__summary {
-    max-block-size: 6lh;
+    grid-row: 3;
+    block-size: 6lh;
     overflow: clip;
 }
 
 .kkm-program-grid--with-photos .kkm-program-price {
+    grid-row: 4;
+    align-self: start;
+    margin: 0;
     padding-top: 12px;
     border-top: 1px solid #005590;
 }
@@ -610,6 +628,20 @@ html {
 
     .kkm-program-grid--with-photos {
         grid-template-columns: minmax(0, 1fr);
+    }
+
+    .kkm-program-grid--with-photos .kkm-program-card {
+        display: flex;
+    }
+
+    .kkm-program-grid--with-photos .kkm-program-card__summary {
+        flex: none;
+        block-size: auto;
+        max-block-size: 6lh;
+    }
+
+    .kkm-program-card__summary:empty {
+        display: none;
     }
 }
 

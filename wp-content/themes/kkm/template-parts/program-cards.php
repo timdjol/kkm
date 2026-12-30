@@ -34,9 +34,7 @@ if (!$wide_preview && in_array($programs->post_count, array(2, 4), true)) {
                     <?php if (!$wide_preview && $photo) : ?>
                         <div class="kkm-program-card__cover"><?php echo $photo; ?></div>
                     <?php endif; ?>
-                    <?php if ($summary !== '') : ?>
-                        <div class="kkm-prose kkm-program-card__summary"><?php echo $summary; ?></div>
-                    <?php endif; ?>
+                    <div class="kkm-prose kkm-program-card__summary"><?php echo $summary; ?></div>
                     <?php if ($price !== '') : ?>
                         <p class="kkm-program-price"><?php echo esc_html($price); ?></p>
                     <?php endif; ?>
